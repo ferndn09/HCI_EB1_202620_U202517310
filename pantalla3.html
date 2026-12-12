@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduRuta | Asistente Educativo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segmento="asistentes">
+
+  <!-- ENCABEZADO GLOBAL ENTRELAAZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio EduRuta">
+        <span class="brand-logo" aria-hidden="true">ER</span>
+        <span class="brand-name">EduRuta</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="index.html" class="nav-link">1. Estudiantes Universitarios</a>
+        <a href="pantalla2.html" class="nav-link">2. Profesionales Trabajadores</a>
+        <a href="pantalla3.html" class="nav-link active" aria-current="page">3. Asistente Educativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HERO INCLUSIVO -->
+    <section class="hero-card">
+      <span class="segment-badge">Segmento 3 · Asistente Educativo</span>
+      <h1>Coordina tutorías y apoyo pedagógico en segundos</h1>
+      <p class="hero-subtitle">
+        Diseñado para asistentes docentes, tutores y monitores que necesitan organizar sesiones de refuerzo y consultar conceptos pedagógicos desde el aula.
+      </p>
+    </section>
+
+    <!-- ARQUITECTURA DE INFORMACIÓN: CLASIFICACIÓN MÚLTIPLE -->
+    <section class="section-block" aria-labelledby="titulo-recursos-docentes">
+      <div class="section-header">
+        <h2 id="titulo-recursos-docentes">Estrategias de Asistencia por Área Pedagógica</h2>
+        <p class="section-desc">Filtra según el tipo de acompañamiento. Las <span class="prioridad-alta">acciones prioritarias están subrayadas en negrita</span>.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar estrategias pedagógicas">
+        <button type="button" class="btn-filter active" data-filter="todos">Todas las áreas</button>
+        <button type="button" class="btn-filter" data-filter="tutoria">Tutoría Grupal</button>
+        <button type="button" class="btn-filter" data-filter="refuerzo">Refuerzo Individual</button>
+        <button type="button" class="btn-filter" data-filter="evaluacion">Evaluación Formativa</button>
+      </div>
+
+      <div class="cards-grid" id="lista-recursos-asistente">
+        <article class="info-card" data-category="tutoria">
+          <span class="tag">Tutoría Grupal</span>
+          <h3>Dinámica de Resolución Colaborativa de Casos</h3>
+          <p><span class="prioridad-alta">Acompañamiento: Grupos de 15 a 25 estudiantes</span></p>
+          <p><strong>Herramientas a aplicar:</strong> Mapas conceptuales compartidos, roles rotativos y cierre reflexivo.</p>
+          <p class="campo-opcional">Duración sugerida: 45 minutos por sesión.</p>
+        </article>
+
+        <article class="info-card" data-category="refuerzo">
+          <span class="tag">Refuerzo Individual</span>
+          <h3>Guía de Nivelación y Seguimiento Personalizado</h3>
+          <p><span class="prioridad-alta">Acompañamiento: Atención 1 a 1 focalizada</span></p>
+          <p><strong>Herramientas a aplicar:</strong> Diagnóstico rápido de brechas, ejercicios escalonados y bitácora semanal.</p>
+          <p class="campo-opcional">Ideal para estudiantes con rezago académico.</p>
+        </article>
+
+        <article class="info-card" data-category="evaluacion">
+          <span class="tag">Evaluación Formativa</span>
+          <h3>Retroalimentación Rápida con Listas de Cotejo</h3>
+          <p><span class="prioridad-alta">Acompañamiento: Revisión continua en clase</span></p>
+          <p><strong>Herramientas a aplicar:</strong> Tickets de salida, rúbricas simplificadas y co-evaluación guiada.</p>
+          <p class="campo-opcional">Reduce en 40% el tiempo de corrección.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DISEÑO DE INTERACCIÓN + USABILIDAD: PLANIFICADOR CENTRADO -->
+    <section class="section-block" aria-labelledby="titulo-planificador">
+      <div class="central-tool-card">
+        <div class="tool-title-row">
+          <!-- ICONO DE LUPA (CONSISTENCIA) -->
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <div>
+            <h2 id="titulo-planificador">Planificador Central de Asistencia Educativa</h2>
+            <p class="section-desc">Configura <span class="prioridad-alta">el área de apoyo, nivel de acompañamiento y herramientas pedagógicas</span>.</p>
+          </div>
+        </div>
+
+        <form id="form-asistente" class="tool-form" novalidate>
+          <div class="form-group">
+            <label for="asis-area" class="campo-importante">Área de apoyo académico (Obligatorio) *</label>
+            <select id="asis-area" class="input-large" required>
+              <option value="Tutoría Grupal">Tutoría Grupal</option>
+              <option value="Refuerzo Individual">Refuerzo Individual</option>
+              <option value="Evaluación Formativa">Evaluación Formativa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="asis-nivel" class="campo-importante">Nivel de acompañamiento requerido (Obligatorio) *</label>
+            <select id="asis-nivel" class="input-large" required>
+              <option value="Básico (Orientación general)">Básico (Orientación general)</option>
+              <option value="Intermedio (Seguimiento semanal)" selected>Intermedio (Seguimiento semanal)</option>
+              <option value="Intensivo (Intervención directa)">Intensivo (Intervención directa)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="asis-herramientas" class="campo-importante">Herramientas pedagógicas a aplicar (Obligatorio) *</label>
+            <input type="text" id="asis-herramientas" class="input-large" value="Rúbrica formativa, guía paso a paso y ticket de salida" required>
+          </div>
+
+          <div class="form-group">
+            <label for="asis-aula" class="campo-opcional">Aula o laboratorio asignado (Opcional)</label>
+            <input type="text" id="asis-aula" class="input-large input-optional" placeholder="Ej. Pabellón B - Aula 204">
+          </div>
+
+          <!-- PREVENCIÓN DE ERRORES CON CHECK AL COSTADO -->
+          <div class="action-with-prevention">
+            <button type="button" id="btn-iniciar-asistente" class="btn-primary-large">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Generar Guía
+            </button>
+
+            <div id="box-prevencion-asis" class="prevention-box hidden" role="alert">
+              <p class="prevention-text">¿Desea generar la guía de asistencia o aún seguir modificando?</p>
+              <div class="prevention-actions">
+                <label class="check-confirm-label" for="check-confirmar-asis">
+                  <input type="checkbox" id="check-confirmar-asis" class="big-checkbox">
+                  <span>✓ Sí, generar guía</span>
+                </label>
+                <button type="button" id="btn-seguir-modificando-asis" class="btn-secondary-large">Seguir modificando</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- VISIBILIDAD DEL ESTADO DEL SISTEMA -->
+        <div id="loader-asis" class="progress-loader-box hidden" aria-live="polite">
+          <div class="loader-header">
+            <strong id="loader-asis-texto">Preparando plan de asistencia pedagógica...</strong>
+            <span id="loader-asis-porcentaje">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="loader-asis-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- RESULTADO -->
+        <div id="resultado-asis" class="result-panel hidden" aria-live="polite"></div>
+
+        <!-- AUTONOMÍA -->
+        <div class="autonomy-footer">
+          <button type="button" id="btn-cancelar-asis" class="btn-autonomy">
+            ¿Desea cancelar la planificación?
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA DE INFORMACIÓN: REVELACIÓN (GLOSARIO PEDAGÓGICO) -->
+    <section class="section-block" aria-labelledby="titulo-glosario-pedagogico">
+      <div class="section-header">
+        <h2 id="titulo-glosario-pedagogico">Glosario Pedagógico del Asistente</h2>
+        <p class="section-desc">Selecciona un concepto técnico educativo para desplegar su ficha de aplicación en aula.</p>
+      </div>
+
+      <div class="glossary-buttons" role="group" aria-label="Términos pedagógicos">
+        <button type="button" class="btn-glossary" data-term="andamiaje">Andamiaje Cognitivo</button>
+        <button type="button" class="btn-glossary" data-term="formativa">Evaluación Formativa</button>
+        <button type="button" class="btn-glossary" data-term="invertida">Aula Invertida</button>
+        <button type="button" class="btn-glossary" data-term="dua">Diseño Universal (DUA)</button>
+      </div>
+
+      <div id="ficha-glosario-asis" class="disclosure-card" aria-live="polite">
+        <h3 id="glosario-asis-titulo">Andamiaje Cognitivo</h3>
+        <p id="glosario-asis-definicion">
+          Apoyo temporal y estructurado que brinda el asistente educativo al estudiante para resolver una tarea compleja, retirándolo gradualmente conforme gana autonomía.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA UNIFICADO -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EduRuta</strong> · Plataforma Integral de Aprendizaje y Desarrollo</p>
+      <div class="footer-links">
+        <a href="index.html">Estudiantes</a>
+        <a href="pantalla2.html">Profesionales</a>
+        <a href="pantalla3.html">Asistente Educativo</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

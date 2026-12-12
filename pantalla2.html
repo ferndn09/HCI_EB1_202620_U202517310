@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduRuta | Profesionales Trabajadores</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segmento="profesionales">
+
+  <!-- ENCABEZADO GLOBAL ENTRELAAZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio EduRuta">
+        <span class="brand-logo" aria-hidden="true">ER</span>
+        <span class="brand-name">EduRuta</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="index.html" class="nav-link">1. Estudiantes Universitarios</a>
+        <a href="pantalla2.html" class="nav-link active" aria-current="page">2. Profesionales Trabajadores</a>
+        <a href="pantalla3.html" class="nav-link">3. Asistente Educativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HERO INCLUSIVO -->
+    <section class="hero-card">
+      <span class="segment-badge">Segmento 2 · Profesionales Trabajadores</span>
+      <h1>Monitorea tu progreso laboral sin perder tiempo</h1>
+      <p class="hero-subtitle">
+        Revisa tu último avance, nivel actual y tiempo restante para certificarte con botones amplios y transcripción de notas de voz pensada para tu jornada.
+      </p>
+    </section>
+
+    <!-- ARQUITECTURA DE INFORMACIÓN: FILTRO POR TIPO DE ACTIVIDAD SEGUIDA + REVELACIÓN DE DICTADO POR VOZ -->
+    <section class="section-block" aria-labelledby="titulo-actividades">
+      <div class="section-header">
+        <h2 id="titulo-actividades">Actividades Seguidas y Último Progreso</h2>
+        <p class="section-desc">Filtra por el tipo de actividad seguida. Las <span class="prioridad-alta">metas críticas están subrayadas en negrita</span>.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar por tipo de actividad seguida">
+        <button type="button" class="btn-filter active" data-filter="todos">Todas las actividades</button>
+        <button type="button" class="btn-filter" data-filter="liderazgo">Liderazgo Ejecutivo</button>
+        <button type="button" class="btn-filter" data-filter="datos">Analítica de Negocios</button>
+        <button type="button" class="btn-filter" data-filter="agilidad">Agilidad Corporativa</button>
+      </div>
+
+      <div class="cards-grid" id="lista-actividades">
+        <!-- TARJETA 1 -->
+        <article class="info-card" data-category="liderazgo">
+          <span class="tag">Liderazgo Ejecutivo</span>
+          <h3>Gestión de Equipos Remotos de Alto Rendimiento</h3>
+          <p><span class="prioridad-alta">Último progreso: 75% completado (Módulo 6 de 8)</span></p>
+          <p><strong>Nivel actual:</strong> Intermedio-Avanzado · <strong>Falta para acabar:</strong> 2 horas (2 módulos).</p>
+
+          <!-- FICHA INFORMATIVA DE REVELACIÓN: TRADUCIR DICTADO POR VOZ -->
+          <div class="voice-disclosure-box">
+            <p class="voice-prompt">¿Desea traducir a texto el dictado por voz de esta actividad?</p>
+            <button type="button" class="btn-voice-toggle" data-target="voz-1">
+              Traducir dictado por voz a texto
+            </button>
+            <div id="voz-1" class="voice-transcript hidden">
+              <strong>Transcripción de nota de voz:</strong> "Pendiente revisar el caso práctico de retroalimentación efectiva antes de la reunión del viernes."
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 2 -->
+        <article class="info-card" data-category="datos">
+          <span class="tag">Analítica de Negocios</span>
+          <h3>Toma de Decisiones con Power BI y KPIs</h3>
+          <p><span class="prioridad-alta">Último progreso: 40% completado (Módulo 4 de 10)</span></p>
+          <p><strong>Nivel actual:</strong> Intermedio · <strong>Falta para acabar:</strong> 6 horas (6 módulos).</p>
+
+          <div class="voice-disclosure-box">
+            <p class="voice-prompt">¿Desea traducir a texto el dictado por voz de esta actividad?</p>
+            <button type="button" class="btn-voice-toggle" data-target="voz-2">
+              Traducir dictado por voz a texto
+            </button>
+            <div id="voz-2" class="voice-transcript hidden">
+              <strong>Transcripción de nota de voz:</strong> "Aplicar la fórmula DAX de variación interanual en el reporte mensual de ventas."
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 3 -->
+        <article class="info-card" data-category="agilidad">
+          <span class="tag">Agilidad Corporativa</span>
+          <h3>Product Ownership y Estrategia OKR</h3>
+          <p><span class="prioridad-alta">Último progreso: 90% completado (Módulo 9 de 10)</span></p>
+          <p><strong>Nivel actual:</strong> Avanzado · <strong>Falta para acabar:</strong> 45 minutos (Evaluación final).</p>
+
+          <div class="voice-disclosure-box">
+            <p class="voice-prompt">¿Desea traducir a texto el dictado por voz de esta actividad?</p>
+            <button type="button" class="btn-voice-toggle" data-target="voz-3">
+              Traducir dictado por voz a texto
+            </button>
+            <div id="voz-3" class="voice-transcript hidden">
+              <strong>Transcripción de nota de voz:</strong> "Completar el simulacro de certificación mañana durante el trayecto de regreso."
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DISEÑO DE INTERACCIÓN + USABILIDAD: SECCIÓN PROGRESO CENTRADA -->
+    <section class="section-block" aria-labelledby="titulo-progreso-central">
+      <div class="central-tool-card">
+        <div class="tool-title-row">
+          <!-- ICONO DE LUPA (CONSISTENCIA) -->
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <div>
+            <h2 id="titulo-progreso-central">Panel Central de Progreso Profesional</h2>
+            <p class="section-desc">Consulta <span class="prioridad-alta">tu último progreso, nivel y cuánto te falta para acabar</span>.</p>
+          </div>
+        </div>
+
+        <form id="form-progreso" class="tool-form" novalidate>
+          <!-- CAMPOS IMPORTANTES EN NEGRITA, OPCIONALES EN GRIS -->
+          <div class="form-group">
+            <label for="prof-actividad" class="campo-importante">Actividad seguida (Obligatorio) *</label>
+            <select id="prof-actividad" class="input-large" required>
+              <option value="Gestión de Equipos Remotos">Gestión de Equipos Remotos (75%)</option>
+              <option value="Toma de Decisiones con Power BI">Toma de Decisiones con Power BI (40%)</option>
+              <option value="Product Ownership y Estrategia OKR">Product Ownership y Estrategia OKR (90%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-nivel" class="campo-importante">Nivel profesional actual (Obligatorio) *</label>
+            <select id="prof-nivel" class="input-large" required>
+              <option value="Junior / Inicial">Junior / Inicial</option>
+              <option value="Intermedio" selected>Intermedio</option>
+              <option value="Senior / Especialista">Senior / Especialista</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-meta" class="campo-importante">Tiempo disponible diario para acabar (Obligatorio) *</label>
+            <input type="text" id="prof-meta" class="input-large" value="30 minutos diarios" required>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-area" class="campo-opcional">Departamento o empresa (Opcional)</label>
+            <input type="text" id="prof-area" class="input-large input-optional" placeholder="Ej. Operaciones / Finanzas">
+          </div>
+
+          <!-- BOTÓN + PREVENCIÓN DE ERRORES CON CHECK AL COSTADO -->
+          <div class="action-with-prevention">
+            <button type="button" id="btn-iniciar-progreso" class="btn-primary-large">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Consultar Progreso
+            </button>
+
+            <div id="box-prevencion-prof" class="prevention-box hidden" role="alert">
+              <p class="prevention-text">¿Desea calcular su progreso o aún seguir modificando?</p>
+              <div class="prevention-actions">
+                <label class="check-confirm-label" for="check-confirmar-prof">
+                  <input type="checkbox" id="check-confirmar-prof" class="big-checkbox">
+                  <span>✓ Sí, verificar progreso</span>
+                </label>
+                <button type="button" id="btn-seguir-modificando-prof" class="btn-secondary-large">Seguir modificando</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- VISIBILIDAD DEL ESTADO DEL SISTEMA: ICONO DE CARGA + "CARGADO CORRECTAMENTE" -->
+        <div id="loader-prof" class="status-spinner-box hidden" aria-live="polite">
+          <div id="spinner-prof" class="spinner-icon" aria-hidden="true"></div>
+          <p id="status-prof-texto" class="status-message">Sincronizando avance profesional...</p>
+        </div>
+
+        <!-- RESULTADO DEL PROGRESO -->
+        <div id="resultado-prof" class="result-panel hidden" aria-live="polite"></div>
+
+        <!-- AUTONOMÍA -->
+        <div class="autonomy-footer">
+          <button type="button" id="btn-cancelar-prof" class="btn-autonomy">
+            ¿Desea cancelar la consulta de progreso?
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA UNIFICADO -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EduRuta</strong> · Plataforma Integral de Aprendizaje y Desarrollo</p>
+      <div class="footer-links">
+        <a href="index.html">Estudiantes</a>
+        <a href="pantalla2.html">Profesionales</a>
+        <a href="pantalla3.html">Asistente Educativo</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduRuta | Estudiantes Universitarios</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segmento="estudiantes">
+
+  <!-- ENCABEZADO GLOBAL ENTRELAAZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio EduRuta">
+        <span class="brand-logo" aria-hidden="true">ER</span>
+        <span class="brand-name">EduRuta</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="index.html" class="nav-link active" aria-current="page">1. Estudiantes Universitarios</a>
+        <a href="pantalla2.html" class="nav-link">2. Profesionales Trabajadores</a>
+        <a href="pantalla3.html" class="nav-link">3. Asistente Educativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HERO INCLUSIVO -->
+    <section class="hero-card">
+      <span class="segment-badge">Segmento 1 · Estudiantes Universitarios</span>
+      <h1>Planifica tu ruta universitaria con claridad</h1>
+      <p class="hero-subtitle">
+        Interfaz optimizada con botones amplios y lectura rápida para consultar propuestas académicas, comparar esfuerzos y dominar términos técnicos incluso mientras viajas.
+      </p>
+    </section>
+
+    <!-- ARQUITECTURA DE INFORMACIÓN: CLASIFICACIÓN MÚLTIPLE -->
+    <section class="section-block" aria-labelledby="titulo-propuestas">
+      <div class="section-header">
+        <h2 id="titulo-propuestas">Propuestas Académicas por Tema de Interés</h2>
+        <p class="section-desc">Filtra según tu área de estudio. Las <span class="prioridad-alta">opciones clave están subrayadas en negrita</span> para priorizar tu decisión.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar propuestas por tema de interés">
+        <button type="button" class="btn-filter active" data-filter="todos">Todos los temas</button>
+        <button type="button" class="btn-filter" data-filter="tecnologia">Tecnología e IA</button>
+        <button type="button" class="btn-filter" data-filter="negocios">Negocios y Gestión</button>
+        <button type="button" class="btn-filter" data-filter="diseno">Diseño UX/UI</button>
+        <button type="button" class="btn-filter" data-filter="ciencias">Ciencia de Datos</button>
+      </div>
+
+      <div class="cards-grid" id="lista-propuestas">
+        <article class="info-card" data-category="tecnologia">
+          <span class="tag">Tecnología e IA</span>
+          <h3>Desarrollo Web Full-Stack Moderno</h3>
+          <p><span class="prioridad-alta">Esfuerzo estimado: Medio (6 hrs/semana)</span></p>
+          <p><strong>Conocimientos útiles:</strong> HTML5, CSS Grid, JavaScript asíncrono y consumo de APIs REST.</p>
+          <p class="campo-opcional">Modalidad híbrida · Compatible con horarios de ciclo regular.</p>
+        </article>
+
+        <article class="info-card" data-category="negocios">
+          <span class="tag">Negocios y Gestión</span>
+          <h3>Gestión Ágil de Proyectos Universitarios</h3>
+          <p><span class="prioridad-alta">Esfuerzo estimado: Bajo (3 hrs/semana)</span></p>
+          <p><strong>Conocimientos útiles:</strong> Metodología Scrum, tableros Kanban y liderazgo de equipos.</p>
+          <p class="campo-opcional">Ideal para trabajos grupales y tesis.</p>
+        </article>
+
+        <article class="info-card" data-category="diseno">
+          <span class="tag">Diseño UX/UI</span>
+          <h3>Arquitectura de Información y Usabilidad</h3>
+          <p><span class="prioridad-alta">Esfuerzo estimado: Medio (5 hrs/semana)</span></p>
+          <p><strong>Conocimientos útiles:</strong> Heurísticas de Nielsen, prototipado accesible y pruebas con usuarios.</p>
+          <p class="campo-opcional">Incluye portafolio práctico evaluado.</p>
+        </article>
+
+        <article class="info-card" data-category="ciencias">
+          <span class="tag">Ciencia de Datos</span>
+          <h3>Estadística Aplicada y Visualización con Python</h3>
+          <p><span class="prioridad-alta">Esfuerzo estimado: Alto (8 hrs/semana)</span></p>
+          <p><strong>Conocimientos útiles:</strong> Álgebra lineal básica, limpieza de datos y gráficos interactivos.</p>
+          <p class="campo-opcional">Recomendado para investigación científica.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DISEÑO DE INTERACCIÓN + USABILIDAD: COMPARADOR CENTRADO -->
+    <section class="section-block" aria-labelledby="titulo-comparador">
+      <div class="central-tool-card">
+        <div class="tool-title-row">
+          <!-- ICONO DE LUPA (CONSISTENCIA) -->
+          <span class="icon-circle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <div>
+            <h2 id="titulo-comparador">Comparador Académico Central</h2>
+            <p class="section-desc">Analiza <span class="prioridad-alta">temas de interés, tipo de esfuerzo y conocimientos útiles</span> en un solo lugar.</p>
+          </div>
+        </div>
+
+        <form id="form-comparador" class="tool-form" novalidate>
+          <!-- RECONOCER ANTES QUE RECORDAR + SIMPLICIDAD: IMPORTANTES EN NEGRITA, OPCIONALES EN GRIS -->
+          <div class="form-group">
+            <label for="est-tema" class="campo-importante">Tema de interés principal (Obligatorio) *</label>
+            <select id="est-tema" class="input-large" required>
+              <option value="Tecnología e IA">Tecnología e IA</option>
+              <option value="Negocios y Gestión">Negocios y Gestión</option>
+              <option value="Diseño UX/UI">Diseño UX/UI</option>
+              <option value="Ciencia de Datos">Ciencia de Datos</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="est-esfuerzo" class="campo-importante">Tipo de esfuerzo disponible (Obligatorio) *</label>
+            <select id="est-esfuerzo" class="input-large" required>
+              <option value="Bajo (2 a 4 hrs/semana)">Bajo (2 a 4 hrs/semana)</option>
+              <option value="Medio (5 a 7 hrs/semana)" selected>Medio (5 a 7 hrs/semana)</option>
+              <option value="Alto (8+ hrs/semana)">Alto (8+ hrs/semana)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="est-conocimientos" class="campo-importante">Conocimientos útiles a aplicar (Obligatorio) *</label>
+            <input type="text" id="est-conocimientos" class="input-large" value="Lógica, trabajo en equipo y prototipado" required>
+          </div>
+
+          <div class="form-group">
+            <label for="est-horario" class="campo-opcional">Horario preferido de estudio (Opcional)</label>
+            <input type="text" id="est-horario" class="input-large input-optional" placeholder="Ej. Noches o fines de semana">
+          </div>
+
+          <div class="form-group">
+            <label for="est-ciclo" class="campo-opcional">Ciclo universitario actual (Opcional)</label>
+            <input type="text" id="est-ciclo" class="input-large input-optional" placeholder="Ej. 5to ciclo">
+          </div>
+
+          <!-- ACCIÓN + PREVENCIÓN DE ERRORES AL COSTADO -->
+          <div class="action-with-prevention">
+            <button type="button" id="btn-iniciar-comparacion" class="btn-primary-large">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Comparar
+            </button>
+
+            <!-- PREVENCIÓN DE ERRORES CON CHECK AL COSTADO -->
+            <div id="box-prevencion-est" class="prevention-box hidden" role="alert">
+              <p class="prevention-text">¿Desea hacer la comparación o aún seguir modificando?</p>
+              <div class="prevention-actions">
+                <label class="check-confirm-label" for="check-confirmar-est">
+                  <input type="checkbox" id="check-confirmar-est" class="big-checkbox">
+                  <span>✓ Sí, ejecutar comparación</span>
+                </label>
+                <button type="button" id="btn-seguir-modificando-est" class="btn-secondary-large">Seguir modificando</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- VISIBILIDAD DEL ESTADO DEL SISTEMA: BARRA DE CARGA -->
+        <div id="loader-est" class="progress-loader-box hidden" aria-live="polite">
+          <div class="loader-header">
+            <strong id="loader-est-texto">Analizando y comparando rutas académicas...</strong>
+            <span id="loader-est-porcentaje">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="loader-est-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- RESULTADO DE LA COMPARACIÓN -->
+        <div id="resultado-est" class="result-panel hidden" aria-live="polite"></div>
+
+        <!-- AUTONOMÍA: OPCIÓN DE CANCELAR DEBAJO -->
+        <div class="autonomy-footer">
+          <button type="button" id="btn-cancelar-est" class="btn-autonomy">
+            ¿Desea cancelar la comparación?
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA DE INFORMACIÓN: REVELACIÓN (GLOSARIO TÉCNICO) -->
+    <section class="section-block" aria-labelledby="titulo-glosario">
+      <div class="section-header">
+        <h2 id="titulo-glosario">Glosario Técnico Universitario</h2>
+        <p class="section-desc">Pulsa sobre cualquier término técnico para desplegar su ficha explicativa.</p>
+      </div>
+
+      <div class="glossary-buttons" role="group" aria-label="Términos técnicos universitarios">
+        <button type="button" class="btn-glossary" data-term="syllabus">Syllabus</button>
+        <button type="button" class="btn-glossary" data-term="rubrica">Rúbrica Analítica</button>
+        <button type="button" class="btn-glossary" data-term="asincrono">Aprendizaje Asíncrono</button>
+        <button type="button" class="btn-glossary" data-term="microcredencial">Microcredencial</button>
+      </div>
+
+      <div id="ficha-glosario-est" class="disclosure-card" aria-live="polite">
+        <h3 id="glosario-est-titulo">Syllabus</h3>
+        <p id="glosario-est-definicion">
+          Documento guía de una asignatura que detalla los objetivos de aprendizaje, el cronograma semanal, la bibliografía obligatoria y los criterios de evaluación.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA UNIFICADO -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EduRuta</strong> · Plataforma Integral de Aprendizaje y Desarrollo</p>
+      <div class="footer-links">
+        <a href="index.html">Estudiantes</a>
+        <a href="pantalla2.html">Profesionales</a>
+        <a href="pantalla3.html">Asistente Educativo</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
